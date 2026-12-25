@@ -35,10 +35,10 @@ a{color:#2b557f}
   <h1>사진만 고르면 완성되는 사진 트리 릴스</h1>
   <div id="inapp" hidden></div>
   <canvas id="stage" width="1080" height="1920" role="img" aria-label="사진 트리 미리보기"></canvas>
-  <p id="msg" role="status">사진을 16장까지 한 번에 고르세요</p>
+  <p id="msg" role="status">사진 16장을 한 번에 골라 주세요</p>
   <div class="row" id="start"><button class="main" id="pick">내 사진 고르기</button></div>
   <div class="row" id="tools" hidden>
-    <button id="more">사진 더 넣기</button><button id="mix">자리 섞기</button><button class="main" id="finish">완성하기</button>
+    <button id="mix">자리 섞기</button><button class="main" id="finish">완성하기</button>
   </div>
   <div class="row zoom" id="zoomrow" hidden><label for="zoom">크기</label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
   <div class="row" id="edit" hidden><button id="swap">이 사진 바꾸기</button><button class="main" id="ok">됐어요</button></div>
@@ -2050,7 +2050,7 @@ async function load(file){
 function ui(){
   const has=photos.length>0, ed=sel>=0;
   $('start').hidden=has; $('tools').hidden=!has||ed; $('edit').hidden=$('zoomrow').hidden=!ed;
-  $('more').disabled=photos.length>=16; cv.classList.toggle('edit',ed);
+  cv.classList.toggle('edit',ed);
 }
 const say=t=>$('msg').textContent=t;
 async function add(files){
@@ -2062,11 +2062,11 @@ async function add(files){
   if(photos.length)arrange();
   sel=-1; ui(); draw();
   if(bad)say(`${bad}장은 열 수 없는 사진이라 뺐어요`);
-  else if(files.length>room)say('16장까지만 들어가서 앞의 사진만 넣었어요');
+  else if(files.length>room)say('16장만 들어가요. 앞의 16장으로 만들었어요');
   else ready();
 }
 const ready=()=>say(photos.length<16?'빈칸은 고른 사진으로 채웠어요. 사진을 누르면 고칠 수 있어요':'사진을 누르면 위치를 고치거나 바꿀 수 있어요');
-$('pick').onclick=$('more').onclick=()=>$('files').click();
+$('pick').onclick=()=>$('files').click();
 $('files').onchange=e=>{const f=[...e.target.files];e.target.value='';add(f)};
 $('mix').onclick=()=>{arrange();draw();ready()};
 $('swap').onclick=()=>$('one').click();
