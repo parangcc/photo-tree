@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- (c) 2026 파랑창작소 @parang_up. 이 도구의 복사, 수정, 재배포를 금합니다. mp4-muxer 부분은 MIT 라이선스를 따릅니다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -12,7 +13,7 @@ body{margin:0;background:#f3e6c9;color:#4a2a10;font:16px/1.5 -apple-system,"Appl
 main{min-height:100vh;min-height:100dvh;max-width:560px;margin:auto;padding:14px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px}
 h1{font-size:22px;line-height:1.25;margin:0;text-align:center}
 p{margin:0;text-align:center;font-size:15px}
-#stage{width:min(100%,calc((100vh - 250px)*.5625));width:min(100%,calc((100dvh - 250px)*.5625));min-width:210px;aspect-ratio:9/16;border-radius:14px;box-shadow:0 6px 24px #6b46202e;display:block;cursor:pointer}
+#stage{width:min(100%,calc((100vh - 272px)*.5625));width:min(100%,calc((100dvh - 272px)*.5625));min-width:210px;aspect-ratio:9/16;border-radius:14px;box-shadow:0 6px 24px #6b46202e;display:block;cursor:pointer}
 #stage.edit{touch-action:none;cursor:grab}
 .row{display:flex;gap:8px;width:100%;max-width:420px}
 button,.btn{flex:1;min-height:50px;border:0;border-radius:12px;font:600 16px/1.2 inherit;font-family:inherit;background:#fffaf0;color:#4a2a10;padding:8px 10px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
@@ -42,7 +43,7 @@ a{color:#2b557f}
   </div>
   <div class="row zoom" id="zoomrow" hidden><label for="zoom">크기</label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
   <div class="row" id="edit" hidden><button id="swap">이 사진 바꾸기</button><button class="main" id="ok">됐어요</button></div>
-  <small>사진은 내 폰에서만 만들어지고 어디에도 올라가지 않아요<br>만든 곳 <a href="https://www.instagram.com/parang_up/">@parang_up</a></small>
+  <small>사진은 내 폰에서만 만들어지고 어디에도 올라가지 않아요<br>만든 영상은 자유롭게 올리세요. 도구 복사와 재배포는 안 돼요<br>만든 곳 <a href="https://www.instagram.com/parang_up/">@parang_up</a></small>
   <input id="files" type="file" accept="image/*" multiple hidden>
   <input id="one" type="file" accept="image/*" hidden>
 </main>
